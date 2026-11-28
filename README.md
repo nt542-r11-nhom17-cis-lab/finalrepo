@@ -36,3 +36,9 @@ Chi tiết: [hướng dẫn tích hợp](docs/integration/README.vi.md).
 ## Kết quả đã chạy
 
 Xem [bảng kết quả và liên kết từng phiên chạy](docs/integration/RESULTS.vi.md).
+
+## Bài thực hành CIS bổ sung
+
+- `dependency-policy.yml`, `dependency-vulnerability.yml`, `license-review.yml` và `ownership-monitor.yml` kiểm tra các gói mẫu trong `docs/integration/dependency-lab/`. Các gói mẫu không thuộc môi trường chạy của ứng dụng.
+- `pipeline-io.yml` bổ sung metadata nguồn gốc và chữ ký cho `origin.json` (CIS 4.4.1). Khóa ký tạm phục vụ bài thực hành.
+- `artifact-encryption.yml` chỉ mã hóa dữ liệu ngẫu nhiên của bài thực hành và lưu đầu ra mã hóa. Để chạy phần giải mã, quản trị viên cần cấu hình environment `trusted-decryption` với quy tắc bảo vệ phù hợp, đặt secret `ARTIFACT_DECRYPTION_PRIVATE_KEY_PEM` khớp với khóa công khai trong `docs/integration/artifact-lab/public.pem` (thay khóa công khai nếu dùng cặp khóa của nhóm), rồi chạy thủ công trên `main` với tùy chọn `decrypt`.

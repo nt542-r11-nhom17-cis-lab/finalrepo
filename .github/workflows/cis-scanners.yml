@@ -24,11 +24,21 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Run Gitleaks (CIS 1.5.1)
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          set -euo pipefail
           wget -q https://github.com/gitleaks/gitleaks/releases/download/v8.18.4/gitleaks_8.18.4_linux_x64.tar.gz
           tar -xzf gitleaks_8.18.4_linux_x64.tar.gz
           mkdir -p reports
-          ./gitleaks detect --source . --redact --report-format json --report-path reports/gitleaks.json
+          args=(--source . --redact --report-format json --report-path reports/gitleaks.json)
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            # Scan every commit introduced by the PR and the merge result.
+            git merge-base --is-ancestor "$PR_BASE_SHA" HEAD
+            args+=(--log-opts="--diff-merges=first-parent ${PR_BASE_SHA}..HEAD")
+          fi
+          # Pushes to main retain the full-history scan.
+          ./gitleaks detect "${args[@]}"
 
       - name: Save redacted Gitleaks evidence
         if: always()

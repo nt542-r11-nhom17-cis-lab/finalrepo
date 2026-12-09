@@ -25,8 +25,9 @@ jobs:
           fetch-depth: 0
       - name: Run Gitleaks (CIS 1.5.1)
         run: |
-          wget -q https://github.com/gitleaks/gitleaks/releases/download/v8.18.4/gitleaks_8.18.4_linux_x64.tar.gz
-          tar -xzf gitleaks_8.18.4_linux_x64.tar.gz
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          python3 scripts/check-dependency-policy.py --fetch gitleaks "$archive"
+          tar -xzf "$archive"
           mkdir -p reports
           ./gitleaks detect --source . --redact --report-format json --report-path reports/gitleaks.json
 

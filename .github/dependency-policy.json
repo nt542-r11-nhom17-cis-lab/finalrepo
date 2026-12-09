@@ -1,0 +1,26 @@
+{
+  "docker_images": [
+    "docker.io/library/alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1"
+  ],
+  "runner_labels": ["ubuntu-24.04", "ubuntu-latest"],
+  "actions": {
+    "actions/checkout@11d5960a326750d5838078e36cf38b85af677262": {},
+    "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": {},
+    "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9": {},
+    "anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c": {"syft-version": "v1.54.0"},
+    "anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439": {},
+    "aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25": {"scan-type": "fs", "scan-ref": "."},
+    "rhysd/actionlint@62dc61a45fc95efe8c800af7a557ab0b9165d63b": {},
+    "step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c": {},
+    "zizmorcore/zizmor-action@85b2b9fb8e3325e7a23d7d0a9d7ba5ae0f999e3e": {"version": "v1.31.1"}
+  },
+  "downloads": {
+    "gitleaks": {
+      "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.18.4/gitleaks_8.18.4_linux_x64.tar.gz",
+      "sha256": "ba6dbb656933921c775ee5a2d1c13a91046e7952e9d919f9bac4cec61d628e7d"
+    }
+  },
+  "network_probes": {
+    "runner-check.yml:check-network": "21d4caeaae5c175f4cd82cd0183ff69340787ebbd182694bcb9f648665d35b2d"
+  }
+}

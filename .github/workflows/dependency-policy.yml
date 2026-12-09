@@ -1,0 +1,31 @@
+name: Organization Dependency Policy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  enforce-dependency-policy:
+    name: Enforce approved dependency policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Restrict outbound network
+        uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c
+        with:
+          egress-policy: block
+          allowed-endpoints: github.com:443
+          disable-telemetry: true
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check approved build and CI inputs
+        run: /usr/bin/python3 scripts/check-dependency-policy.py
+      - name: Verify allowed and rejected inputs with offline fixtures
+        run: /usr/bin/python3 -m unittest discover -s tests -v

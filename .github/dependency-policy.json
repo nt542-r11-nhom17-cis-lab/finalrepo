@@ -24,7 +24,8 @@
     "runner-check.yml:check-network": "21d4caeaae5c175f4cd82cd0183ff69340787ebbd182694bcb9f648665d35b2d",
     "app-build.yml:compile-and-package": "6dd4f152d2af193a67adbd60c6a4db6d08dbe8bf55e72db75f0967866e4b3276",
     "cis-1-1-scan.yml:code-scanning": "6dd4f152d2af193a67adbd60c6a4db6d08dbe8bf55e72db75f0967866e4b3276",
-    "cis-scanners.yml:secret-scanner": "6dd4f152d2af193a67adbd60c6a4db6d08dbe8bf55e72db75f0967866e4b3276",
+    "cis-scanners.yml:secret-scanner":
+      "6dd4f152d2af193a67adbd60c6a4db6d08dbe8bf55e72db75f0967866e4b3276",
     "cis-scanners.yml:ci-pipeline-scanner": "6dd4f152d2af193a67adbd60c6a4db6d08dbe8bf55e72db75f0967866e4b3276",
     "cis-scanners.yml:trivy-comprehensive-scanner": "6dd4f152d2af193a67adbd60c6a4db6d08dbe8bf55e72db75f0967866e4b3276",
     "pipeline-io.yml:generate-and-validate": "6dd4f152d2af193a67adbd60c6a4db6d08dbe8bf55e72db75f0967866e4b3276",

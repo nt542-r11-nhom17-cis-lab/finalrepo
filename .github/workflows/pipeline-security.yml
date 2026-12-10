@@ -1,6 +1,9 @@
 name: CIS - Pipeline Security Scan
 
 on:
+  pull_request:
+    branches: [main]
+    paths: [".github/workflows/pipeline-security.yml"]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +20,26 @@ jobs:
     timeout-minutes: 10
 
     steps:
+      - name: Restrict outbound network
+        uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c # v2.21.0
+        with:
+          egress-policy: block
+          allowed-endpoints: >-
+            github.com:443
+            api.github.com:443
+            pypi.org:443
+            files.pythonhosted.org:443
+          disable-telemetry: true
+      - name: Verify worker egress policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail --head --retry 2 --connect-timeout 5 --max-time 12 https://github.com/ >/dev/null
+          if curl --silent --head --connect-timeout 5 --max-time 10 https://example.com/ >/dev/null; then
+            echo "::error::Unlisted destination was reachable"
+            exit 1
+          fi
+          echo "Unlisted HTTPS destination blocked"
       - name: Checkout workflow files
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

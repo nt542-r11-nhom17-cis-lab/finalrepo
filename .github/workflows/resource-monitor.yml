@@ -1,6 +1,9 @@
 name: CIS - Runner Resource Monitor
 
 on:
+  pull_request:
+    branches: [main]
+    paths: [".github/workflows/resource-monitor.yml"]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +20,20 @@ jobs:
     timeout-minutes: 5
 
     steps:
+      - name: Restrict outbound network
+        uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c
+        with:
+          egress-policy: block
+          disable-telemetry: true
+      - name: Verify worker egress policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          if curl --silent --head --connect-timeout 5 --max-time 10 https://example.com/ >/dev/null; then
+            echo "::error::Unlisted destination was reachable"
+            exit 1
+          fi
+          echo "Unlisted HTTPS destination blocked"
       - name: Monitor resources during sample task
         shell: bash
         run: |
